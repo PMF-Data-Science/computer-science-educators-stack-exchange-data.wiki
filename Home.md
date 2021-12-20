@@ -105,14 +105,17 @@ Nećemo npr. answer i comment staviti u jednu klasu jer ne znamo kako će answer
 
 **Relacijske baze podataka**
 
+Služe za smanjivanje redundancije podataka
 
-Ne možemo reći da svi podaci iz nekog skupa imaju relaciju prema svim podacima iz drugog skupa --> ne možemo sve podatke modelirati preko entiteta i relacija
+Ne možemo reći da svi podatci iz nekog skupa imaju relaciju prema svim podacima iz drugog skupa --> ne možemo sve podatke modelirati preko entiteta i relacija
 
 Kardinalnost relacije je važna za validaciju podataka, DMBS radi validaciju podataka prilikom unosa podataka u bazu podataka, ORM ne mora raditi validaciju podataka prilikom unosa podataka u bazu podataka
 
 
 
 # Konačna odluka (odabir relacijske ili nerelacijske baze podataka)
+
+Smanjivanje redundancije podataka nam nije važno jer možemo pretpostaviti da na raspolaganju imamo veliku količinu memorije besplatno ili po niskoj cijeni --> glavni cilj realcijkih baza podataka nam nije važan
 
 Validacija --> ispravnost podataka nam je najvažnija
 
