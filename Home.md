@@ -80,6 +80,8 @@ Koristimo Python programski jezik. Nadalje, koristi se virtualenv Python program
 
 
 
+# ORM
+
 ORM - frameworci koji omogućuju da s bazom podataka radimo na objektno-orijentirani način
 
 ORM --> u Python programskom jeziku napišemo QUERY koji se šalje DMBS-u --> Ne želimo da se query u Pythonu dugo interpretira da bi dobili SQL 
