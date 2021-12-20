@@ -2,9 +2,8 @@ Za dohvaćanje texta odnosno detaljnijeg opisa pitanja potrebno je uključiti pa
 "pročistiti". [Potencijalno rješenje](https://stackoverflow.com/questions/9662346/python-code-to-remove-html-tags-from-a-string):
 
 ***
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup <br>
 cleantext = BeautifulSoup(raw_html, "lxml").text
-
 ***
 Question:
 *	id		+
