@@ -99,7 +99,7 @@ Elementi koji se ponavljaju se mogu izdvojiti u nadklasu te imamo nadklasu kao k
 
 Nerelacijske baze podataka daju manje sigurnosti. --> Na razini klase kada instanciramo objekt moramo raditi validaciju jer kod ORM-a u nerelacijsku bazu podataka se stavljaju nepouzdani podatci (DMBS ne provjerava vrijednosti podataka jer npr. možemo imati entiet s varijabilnim brojem atributa, neke vrijednosti mogu biti NULL), odnosno, argumente konstruktora inicijaliziramo na defaultne vrijednosti.
 
-Služe za spremanje velike količine podataka u bazu podataka. --> podatci se ne moraju oblikovati u entitete, odnosno ne moraju se parsirati sirovi podatci (na razini programskog jezika, koristimo programski jezik s konektorom na bazu podataka), cijeli dokument (npr. JSON dokument) se spremi u bazu podataka
+Služe za spremanje velike količine podataka u bazu podataka. --> podatci se ne moraju oblikovati u entitete, odnosno ne moraju se parsirati sirovi podatci (na razini programskog jezika, koristimo programski jezik s konektorom na bazu podataka), cijeli dokument (npr. JSON dokument) se spremi u bazu podataka, JSON je serijalizacija objekta u bazi podataka
 
 Nećemo npr. answer i comment staviti u jednu klasu jer ne znamo kako će answer i comment skalirati nezavisno jedan od drugoga --> rješenje --> nerelacijske baze podataka, entitet s varijabilnim brojem atributa, razbijanje jednog entiteta na 2 entiteta
 
@@ -109,7 +109,7 @@ Služe za smanjivanje redundancije podataka
 
 Ne možemo reći da svi podatci iz nekog skupa imaju relaciju prema svim podacima iz drugog skupa --> ne možemo sve podatke modelirati preko entiteta i relacija
 
-Kardinalnost relacije je važna za validaciju podataka, DMBS radi validaciju podataka prilikom unosa podataka u bazu podataka, ORM ne mora raditi validaciju podataka prilikom unosa podataka u bazu podataka
+Kardinalnost relacije je važna za validaciju podataka, DMBS radi validaciju podataka prilikom unosa podataka u bazu podataka, ORM ne mora raditi validaciju podataka prilikom unosa podataka u bazu podataka --> prebacujemo odgovornost validacije podataka s ORM-a kojeg sami implementirmo (ORM je framework, ima defaultne module za npr. validaciju podataka, ako ti moduli ne pokrivaju naše zahtjeve u framework uključimo naš kod) na DBMS, poželjno jer ORM sami pišemo i error-prone je jer lako možemo napraviti logičku grešku, manje je testiran od DBMS-a, stoga je DMBS pouzdaniji
 
 
 
@@ -119,7 +119,7 @@ Smanjivanje redundancije podataka nam nije važno jer možemo pretpostaviti da n
 
 Validacija --> ispravnost podataka nam je najvažnija
 
-Brzina nije najvžanija zbog GIGO (Garbage In Garbage Out) principa, odnosno nema smisla ubrzavati proces spremanja i dohvaćanja podataka, ako su ti podatci neispravni brzina neće kompenzirati njihovu lošu kvalitetu, ako koristimo podatke za treniranje algoritama strojnog učenja dobit ćemo loše modele jer su modeli dobri koliko su dobri podatci.
+Brzina nije najvažnija zbog GIGO (Garbage In Garbage Out) principa, odnosno nema smisla ubrzavati proces spremanja i dohvaćanja podataka, ako su ti podatci neispravni brzina neće kompenzirati njihovu lošu kvalitetu, ako koristimo podatke za treniranje algoritama strojnog učenja dobit ćemo loše modele jer su modeli dobri koliko su dobri podatci.
 
 Iz navedenog bi bilo logično odabrati relacijske baze podataka --> Ne želimo dihotomiju --> ne želimo ni relacijske ni nerelacijske baze podataka, zbog toga imamo hibridne baze podataka 
 
