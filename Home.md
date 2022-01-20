@@ -135,7 +135,7 @@ Ako se poveća veličina i oblik podataka prilikom obrade podataka, nerelacijski
 
 
 
-# Treba li nam baza podataka za spremanje podataka izvučenih s CSE API-ja
+# Treba li nam baza podataka za spremanje podataka izvučenih s CSE API-ja?
 
 Baza podataka nam treba ako ćemo iz atributa entiteta stvarati izvedene podatke --> ako s API-ja ne možemo izvući sve agregacijske podatke ili izvedene podatke koji nam trebaju, treba nam baza podataka jer kod datotečnog spremanja podataka ovisimo o formatu datoteke i rasporedu polja u datoteci --> ovisimo o formatu datoteke i o rasporedu polja u datoteci prilikom unošenja podataka u bazu podataka preko ORM-a --> ako koristimo ORM za spremanje podataka u bazu podataka samo ovisimo o formatu datoteke i rasporedu polja u datoteci kada podatke parsiramo iz datoteke i spremamo u objekte klase --> ovisimo o navedenome kada parsiramo datoteku i npr. kreiramo DataFrame --> uvijek ovisimo o formatu datoteke i rasporedu polja u datoteci kada parsiramo sadržaj datoteke --> parser ovisi o datoteci --> novi podatci bi se trebali direktno unositi u bazu podataka preko querya, a ne preko datoteka i parsiranja datoteka --> kada koristimo datoteku ili DataFrame, uvijek trebamo parsirati novu datoteku s novim podatcima kada unosimo nove podatke --> trebamo i kod ORM-a kada unosimo podatke u bazu podataka, treba isparsirati datoteku, ne možemo direktno podatke unositi iz datoteke u bazu podataka (trebaju se i validirati, ORM radi validaciju) --> DBMS podržava CRUD operacije nad podatcima --> soft brisanje podataka iz baze podataka, datoteku možemo slučajno prebrisati ili izbrisati, teže se izbriše baza podataka
 
