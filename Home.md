@@ -91,7 +91,9 @@ Klasa je dobra kod mapiranja, kada prilikom učitavanja podataka žeimo održati
 
 Elementi koji se ponavljaju se mogu izdvojiti u nadklasu te imamo nadklasu kao kontejner podataka koji se ponavaljaju --> učahurivanje podataka po unaprijed definiranim pravilima --> Roditeljska klasa možemo imati atribute npr. number of votes (DRY-ali smo podatke), možemo sve izračune koje radimo nad number of votes staviti u Votable klasu, ne moramo istu funkcionalnost implementirati na više mjesta (DRY-anje)
 
+Mapirani su nativni podataka iz klasa u ORM-u u nativne tipove podataka koje podržava baza podataka
 
+ 
 
 # Usporedba relacijskih i nerelacijskih baza podataka
 
@@ -102,6 +104,10 @@ Nerelacijske baze podataka daju manje sigurnosti. --> Na razini klase kada insta
 Služe za spremanje velike količine podataka u bazu podataka. --> podatci se ne moraju oblikovati u entitete, odnosno ne moraju se parsirati sirovi podatci (na razini programskog jezika, koristimo programski jezik s konektorom na bazu podataka), cijeli dokument (npr. JSON dokument) se spremi u bazu podataka, JSON je serijalizacija objekta u bazi podataka
 
 Nećemo npr. answer i comment staviti u jednu klasu jer ne znamo kako će answer i comment skalirati nezavisno jedan od drugoga --> rješenje --> nerelacijske baze podataka, entitet s varijabilnim brojem atributa, razbijanje jednog entiteta na 2 entiteta
+
+NoSQL baze podataka su skalabilnije s obzirom na povećanje broja značajki --> ako API za određene tablice u relacijskoj bazi podataka pocne vracati nove podatke (nove značajke) npr. za tablicu questions, mora se promijeniti cijela tablica i svi retci u tablici (mijenja se schema baze podataka) --> kod NoSQL baze podataka možemo imati varijabilni broj stupaca (značajki) --> na taj način možemo diferencirati stare i nove podatke
+
+
 
 **Relacijske baze podataka**
 
@@ -119,6 +125,8 @@ Smanjivanje redundancije podataka nam nije važno jer možemo pretpostaviti da n
 
 Validacija --> ispravnost podataka nam je najvažnija
 
+ORM za NoSQL baze podataka --> validacija podataka, povećamo sigurnost u kvalitetu podataka
+
 Brzina nije najvažnija zbog GIGO (Garbage In Garbage Out) principa, odnosno nema smisla ubrzavati proces spremanja i dohvaćanja podataka, ako su ti podatci neispravni brzina neće kompenzirati njihovu lošu kvalitetu, ako koristimo podatke za treniranje algoritama strojnog učenja dobit ćemo loše modele jer su modeli dobri koliko su dobri podatci.
 
 Iz navedenog bi bilo logično odabrati relacijske baze podataka --> Ne želimo dihotomiju --> ne želimo ni relacijske ni nerelacijske baze podataka, zbog toga imamo hibridne baze podataka 
@@ -126,5 +134,11 @@ Iz navedenog bi bilo logično odabrati relacijske baze podataka --> Ne želimo d
 Ako se poveća veličina i oblik podataka prilikom obrade podataka, nerelacijskim dijelom baze podataka riješimo navedeni problem (npr. entiteti s varijabilnim brojem atributa), problem validacije podataka obavlja DBMS
 
 
+
+# Treba li nam baza podataka za spremanje podataka izvučenih s CSE API-ja
+
+Baza podataka nam treba ako ćemo iz atributa entiteta stvarati izvedene podatke --> ako s API-ja ne možemo izvući sve agregacijske podatke ili izvedene podatke koji nam trebaju, treba nam baza podataka jer kod datotečnog spremanja podataka ovisimo o formatu datoteke i rasporedu polja u datoteci --> ovisimo o formatu datoteke i o rasporedu polja u datoteci prilikom unošenja podataka u bazu podataka preko ORM-a --> ako koristimo ORM za spremanje podataka u bazu podataka samo ovisimo o formatu datoteke i rasporedu polja u datoteci kada podatke parsiramo iz datoteke i spremamo u objekte klase --> ovisimo o navedenome kada parsiramo datoteku i npr. kreiramo DataFrame --> uvijek ovisimo o formatu datoteke i rasporedu polja u datoteci kada parsiramo sadržaj datoteke --> parser ovisi o datoteci --> novi podatci bi se trebali direktno unositi u bazu podataka preko querya, a ne preko datoteka i parsiranja datoteka --> kada koristimo datoteku ili DataFrame, uvijek trebamo parsirati novu datoteku s novim podatcima kada unosimo nove podatke --> trebamo i kod ORM-a kada unosimo podatke u bazu podataka, treba isparsirati datoteku, ne možemo direktno podatke unositi iz datoteke u bazu podataka (trebaju se i validirati, ORM radi validaciju) --> DBMS podržava CRUD operacije nad podatcima --> soft brisanje podataka iz baze podataka, datoteku možemo slučajno prebrisati ili izbrisati, teže se izbriše baza podataka
+
+Dakle, koristit ćemo bazu podataka zbog gore navedenih razloga
 
 
